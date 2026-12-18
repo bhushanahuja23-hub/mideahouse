@@ -1,0 +1,691 @@
+/*
+  MIDEA HOUSE — Hero Background
+  -----------------------------
+  Flat, almost-black canvas framed by translucent geometric panels with
+  restrained neon-lime light concentrated at panel-edge intersections.
+
+  - Flat 2D only: no perspective, no 3D transforms, no images, no blur filters.
+  - Panels are positioned with percentage coordinates of the hero.
+  - Light lives on the panel that owns the corner (fill gradient, lit edge
+    lines, ::before halo, ::after beam) so it can never drift out of place.
+
+  Base:   #030303
+  Accent: #D7FF35
+*/
+
+:root {
+  --mh-base: #030303;
+  --mh-lime: 215, 255, 53;
+  --mh-hot: 255, 255, 200;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--mh-base);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #f5f5f2;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===========================
+   LAYOUT
+   =========================== */
+.page {
+  min-height: 100svh;
+  background: var(--mh-base);
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--mh-base);
+}
+
+/* Empty slot reserved for the future headline and copy. */
+.hero__content-slot {
+  position: relative;
+  min-height: 100svh;
+  pointer-events: none;
+}
+
+/* ===========================
+   BACKGROUND ROOT + PANEL BASE
+   =========================== */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--mh-base);
+}
+
+.hero-bg__panel {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+/* Key illuminated panels own a halo (::before) and a light beam (::after). */
+.hero-bg__panel--l-mid,
+.hero-bg__panel--l-low,
+.hero-bg__panel--r-frame,
+.hero-bg__panel--r-mid {
+  z-index: 2;
+}
+
+.hero-bg__panel--l-mid::before,
+.hero-bg__panel--l-mid::after,
+.hero-bg__panel--l-low::before,
+.hero-bg__panel--l-low::after,
+.hero-bg__panel--r-frame::before,
+.hero-bg__panel--r-frame::after,
+.hero-bg__panel--r-mid::before,
+.hero-bg__panel--r-mid::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ===========================
+   LEFT CLUSTER
+   =========================== */
+
+/* A — upper-left panel, lit from its bottom-right corner. */
+.hero-bg__panel--l-upper {
+  left: 4.97%;
+  top: 0;
+  width: 11.07%;
+  height: 27.52%;
+  background-image:
+    linear-gradient(180deg, rgba(var(--mh-lime), 0) 0%, rgba(var(--mh-lime), 0) 24%, rgba(var(--mh-lime), 0.015) 50%, rgba(var(--mh-lime), 0.06) 74%, rgba(var(--mh-lime), 0.16) 92%, rgba(var(--mh-lime), 0.45) 100%),
+    radial-gradient(132% 87% at 100% 100%, rgba(var(--mh-lime), 0.75) 0%, rgba(var(--mh-lime), 0.64) 4%, rgba(var(--mh-lime), 0.5) 8%, rgba(var(--mh-lime), 0.34) 18%, rgba(var(--mh-lime), 0.22) 28%, rgba(var(--mh-lime), 0.125) 36%, rgba(var(--mh-lime), 0.085) 47%, rgba(var(--mh-lime), 0.045) 60%, rgba(var(--mh-lime), 0.018) 76%, rgba(var(--mh-lime), 0.004) 94%, rgba(var(--mh-lime), 0) 100%),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.008), rgba(var(--mh-lime), 0.008));
+  background-size:
+    2px 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    right top,
+    0 0,
+    0 0;
+}
+
+/* A2 — upper-left side panel, faint, catches the same corner from its left. */
+.hero-bg__panel--l-upper-side {
+  left: 16.09%;
+  top: 5.84%;
+  width: 7.36%;
+  height: 21.68%;
+  background-image:
+    radial-gradient(120% 104% at 0% 100%, rgba(var(--mh-lime), 0.42) 0%, rgba(var(--mh-lime), 0.3) 6%, rgba(var(--mh-lime), 0.2) 13%, rgba(var(--mh-lime), 0.115) 21%, rgba(var(--mh-lime), 0.09) 38%, rgba(var(--mh-lime), 0.05) 46%, rgba(var(--mh-lime), 0.028) 62%, rgba(var(--mh-lime), 0.013) 84%, rgba(var(--mh-lime), 0.005) 100%),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.008), rgba(var(--mh-lime), 0.008));
+}
+
+/* Far-left strip left of B and C, lit along its bottom edge. */
+.hero-bg__panel--l-strip {
+  left: 0;
+  top: 27.52%;
+  width: 4.97%;
+  height: 38.53%;
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.21) 0%, rgba(var(--mh-lime), 0.26) 35%, rgba(var(--mh-lime), 0.24) 70%, rgba(var(--mh-lime), 0.2) 100%),
+    radial-gradient(190% 44% at 50% 100%, rgba(var(--mh-lime), 0.18) 0%, rgba(var(--mh-lime), 0.115) 9%, rgba(var(--mh-lime), 0.065) 22%, rgba(var(--mh-lime), 0.032) 38%, rgba(var(--mh-lime), 0.012) 58%, rgba(var(--mh-lime), 0) 78%),
+    radial-gradient(140% 26% at 100% 0%, rgba(var(--mh-lime), 0.1) 0%, rgba(var(--mh-lime), 0.03) 50%, rgba(var(--mh-lime), 0) 100%),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.012), rgba(var(--mh-lime), 0.012));
+  background-size:
+    100% 2px,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    left bottom,
+    0 0,
+    0 0,
+    0 0;
+}
+
+/* Subtle panel to the right of B — barely visible except its bottom edge. */
+.hero-bg__panel--l-mid-side {
+  left: 16.09%;
+  top: 27.52%;
+  width: 7.36%;
+  height: 21.47%;
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.04) 0%, rgba(var(--mh-lime), 0.03) 40%, rgba(var(--mh-lime), 0.015) 100%),
+    radial-gradient(120% 72% at 12% 100%, rgba(var(--mh-lime), 0.07) 0%, rgba(var(--mh-lime), 0.04) 35%, rgba(var(--mh-lime), 0.018) 66%, rgba(var(--mh-lime), 0) 100%),
+    radial-gradient(60% 72% at 0% 0%, rgba(var(--mh-lime), 0.025) 0%, rgba(var(--mh-lime), 0.01) 36%, rgba(var(--mh-lime), 0) 72%),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.008), rgba(var(--mh-lime), 0.006));
+  background-size:
+    100% 1.5px,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    left bottom,
+    0 0,
+    0 0,
+    0 0;
+}
+
+/* B — middle-left square, lit from its upper-right corner. */
+.hero-bg__panel--l-mid {
+  left: 4.97%;
+  top: 27.52%;
+  width: 11.07%;
+  height: 21.47%;
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.07) 0%, rgba(var(--mh-lime), 0.1) 25%, rgba(var(--mh-lime), 0.11) 70%, rgba(var(--mh-lime), 0.14) 100%),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.08) 0%, rgba(var(--mh-lime), 0.055) 55%, rgba(var(--mh-lime), 0.035) 100%),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.55) 0%, rgba(var(--mh-lime), 0.43) 10%, rgba(var(--mh-lime), 0.35) 22%, rgba(var(--mh-lime), 0.2) 44%, rgba(var(--mh-lime), 0.14) 70%, rgba(var(--mh-lime), 0.08) 100%),
+    radial-gradient(145% 135% at 100% 0%, rgba(var(--mh-lime), 0.88) 0%, rgba(var(--mh-lime), 0.76) 6%, rgba(var(--mh-lime), 0.54) 14%, rgba(var(--mh-lime), 0.33) 28%, rgba(var(--mh-lime), 0.19) 45%, rgba(var(--mh-lime), 0.07) 64%, rgba(var(--mh-lime), 0.025) 82%, rgba(var(--mh-lime), 0.012) 100%),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.014), rgba(var(--mh-lime), 0.012));
+  background-size:
+    100% 1.5px,
+    1px 100%,
+    2px 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    left bottom,
+    left top,
+    right top,
+    0 0,
+    0 0;
+}
+
+/* Far-left panel beside C — barely-there fill. */
+.hero-bg__panel--l-far {
+  left: 0;
+  top: 66.05%;
+  width: 4.97%;
+  height: 20.72%;
+  background-image:
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.035), rgba(var(--mh-lime), 0.02)),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.008), rgba(var(--mh-lime), 0.008));
+  background-size:
+    1px 100%,
+    100% 100%;
+  background-position:
+    right top,
+    0 0;
+}
+
+/* Base panel below C, running out of the bottom edge. */
+.hero-bg__panel--l-base {
+  left: 0;
+  top: 86.77%;
+  width: 16.09%;
+  height: 15%;
+  background-image:
+    radial-gradient(60% 112% at 100% 0%, rgba(var(--mh-lime), 0.26) 0%, rgba(var(--mh-lime), 0.23) 6%, rgba(var(--mh-lime), 0.18) 12%, rgba(var(--mh-lime), 0.09) 22%, rgba(var(--mh-lime), 0.05) 35%, rgba(var(--mh-lime), 0.03) 48%, rgba(var(--mh-lime), 0.02) 62%, rgba(var(--mh-lime), 0.006) 80%, rgba(var(--mh-lime), 0.001) 100%),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.005), rgba(var(--mh-lime), 0.004));
+}
+
+/* C — lower-left square, lit from its bottom-right corner. */
+.hero-bg__panel--l-low {
+  left: 4.97%;
+  top: 66.05%;
+  width: 11.07%;
+  height: 20.72%;
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.14) 0%, rgba(var(--mh-lime), 0.15) 50%, rgba(var(--mh-lime), 0.19) 100%),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.05) 0%, rgba(var(--mh-lime), 0.09) 100%),
+    linear-gradient(270deg, rgba(var(--mh-lime), 0.13) 0%, rgba(var(--mh-lime), 0.075) 5%, rgba(var(--mh-lime), 0.032) 16%, rgba(var(--mh-lime), 0.011) 34%, rgba(var(--mh-lime), 0) 55%),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.05) 0%, rgba(var(--mh-lime), 0.16) 20%, rgba(var(--mh-lime), 0.36) 45%, rgba(var(--mh-lime), 0.6) 70%, rgba(var(--mh-lime), 0.74) 90%, rgba(var(--mh-lime), 0.8) 100%),
+    radial-gradient(165% 135% at 100% 100%, rgba(var(--mh-lime), 0.92) 0%, rgba(var(--mh-lime), 0.86) 4%, rgba(var(--mh-lime), 0.77) 8%, rgba(var(--mh-lime), 0.6) 14%, rgba(var(--mh-lime), 0.34) 27%, rgba(var(--mh-lime), 0.15) 44%, rgba(var(--mh-lime), 0.07) 62%, rgba(var(--mh-lime), 0.03) 80%, rgba(var(--mh-lime), 0.012) 100%),
+    radial-gradient(80% 22% at 100% 100%, rgba(var(--mh-lime), 0.24) 0%, rgba(var(--mh-lime), 0.14) 30%, rgba(var(--mh-lime), 0.055) 62%, rgba(var(--mh-lime), 0) 92%),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.012), rgba(var(--mh-lime), 0.012));
+  background-size:
+    100% 2px,
+    1px 100%,
+    100% 100%,
+    2px 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    left top,
+    left top,
+    0 0,
+    right top,
+    0 0,
+    0 0,
+    0 0;
+}
+
+/* ===========================
+   RIGHT CLUSTER
+   =========================== */
+
+/* D — upper-right panel; bottom edge carries the light from E's top-left corner. */
+.hero-bg__panel--r-top {
+  left: 72.07%;
+  top: 0;
+  width: 23.98%;
+  height: 14.88%;
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.06) 0%, rgba(var(--mh-lime), 0.13) 18%, rgba(var(--mh-lime), 0.27) 34%, rgba(var(--mh-lime), 0.52) 46%, rgba(var(--mh-lime), 0.8) 51.7%, rgba(var(--mh-lime), 0.5) 58.6%, rgba(var(--mh-lime), 0.42) 73.6%, rgba(var(--mh-lime), 0.07) 86%, rgba(var(--mh-lime), 0.03) 98.5%, rgba(var(--mh-lime), 0.025) 100%),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.025) 0%, rgba(var(--mh-lime), 0.045) 60%, rgba(var(--mh-lime), 0.06) 100%),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.035) 0%, rgba(var(--mh-lime), 0.07) 50%, rgba(var(--mh-lime), 0.1) 100%),
+    radial-gradient(55% 75% at 55% 100%, rgba(var(--mh-lime), 0.46) 0%, rgba(var(--mh-lime), 0.42) 10%, rgba(var(--mh-lime), 0.25) 25%, rgba(var(--mh-lime), 0.155) 40%, rgba(var(--mh-lime), 0.09) 55%, rgba(var(--mh-lime), 0.05) 70%, rgba(var(--mh-lime), 0.022) 85%, rgba(var(--mh-lime), 0.008) 100%),
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.03) 0%, rgba(var(--mh-lime), 0.028) 50%, rgba(var(--mh-lime), 0.018) 100%);
+  background-size:
+    100% 2px,
+    1.5px 100%,
+    1.5px 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    left bottom,
+    right top,
+    left top,
+    0 0,
+    0 0;
+}
+
+/* Panel to the right of E, running out of the right edge. */
+.hero-bg__panel--r-frame-side {
+  left: 96.05%;
+  top: 14.77%;
+  width: 6%;
+  height: 18.86%;
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.3) 0%, rgba(var(--mh-lime), 0.21) 15%, rgba(var(--mh-lime), 0.16) 30%, rgba(var(--mh-lime), 0.1) 55%, rgba(var(--mh-lime), 0.07) 80%, rgba(var(--mh-lime), 0.06) 100%),
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.012) 0%, rgba(var(--mh-lime), 0.004) 100%),
+    radial-gradient(170% 95% at 0% 100%, rgba(var(--mh-lime), 0.2) 0%, rgba(var(--mh-lime), 0.13) 6%, rgba(var(--mh-lime), 0.095) 18%, rgba(var(--mh-lime), 0.065) 35%, rgba(var(--mh-lime), 0.04) 50%, rgba(var(--mh-lime), 0.018) 70%, rgba(var(--mh-lime), 0.008) 90%, rgba(var(--mh-lime), 0.004) 100%),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.012), rgba(var(--mh-lime), 0.01));
+  background-size:
+    100% 2px,
+    100% 1.5px,
+    100% 100%,
+    100% 100%;
+  background-position:
+    left bottom,
+    left top,
+    0 0,
+    0 0;
+}
+
+/* Dark slab on the right edge between E and F. */
+.hero-bg__panel--r-slab {
+  left: 87.98%;
+  top: 38.47%;
+  width: 13.5%;
+  height: 10.68%;
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.1) 0%, rgba(var(--mh-lime), 0.055) 25%, rgba(var(--mh-lime), 0.02) 55%, rgba(var(--mh-lime), 0) 100%),
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.02) 0%, rgba(var(--mh-lime), 0.012) 50%, transparent 100%),
+    radial-gradient(70% 95% at 0% 100%, rgba(var(--mh-lime), 0.025) 0%, rgba(var(--mh-lime), 0.012) 40%, rgba(var(--mh-lime), 0) 80%),
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.03) 0%, rgba(var(--mh-lime), 0.022) 10%, rgba(var(--mh-lime), 0.01) 30%, rgba(var(--mh-lime), 0.004) 55%, rgba(var(--mh-lime), 0.001) 100%);
+  background-size:
+    100% 1.5px,
+    1.5px 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    left bottom,
+    left top,
+    0 0,
+    0 0;
+}
+
+/* E — outlined square/rectangle, lit from its upper-left and lower-left corners. */
+.hero-bg__panel--r-frame {
+  left: 84.46%;
+  top: 14.77%;
+  width: 11.58%;
+  height: 18.86%;
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.8) 0%, rgba(var(--mh-lime), 0.78) 15%, rgba(var(--mh-lime), 0.68) 30%, rgba(var(--mh-lime), 0.55) 45%, rgba(var(--mh-lime), 0.4) 58%, rgba(var(--mh-lime), 0.21) 71%, rgba(var(--mh-lime), 0.08) 85%, rgba(var(--mh-lime), 0.04) 100%),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.98) 0%, rgba(var(--mh-lime), 0.95) 30%, rgba(var(--mh-lime), 0.92) 60%, rgba(var(--mh-lime), 0.95) 82%, rgba(var(--mh-lime), 1) 100%),
+    linear-gradient(90deg, rgba(var(--mh-lime), 1) 0%, rgba(var(--mh-lime), 0.93) 10%, rgba(var(--mh-lime), 0.82) 22%, rgba(var(--mh-lime), 0.69) 35%, rgba(var(--mh-lime), 0.55) 45%, rgba(var(--mh-lime), 0.4) 55%, rgba(var(--mh-lime), 0.26) 66%, rgba(var(--mh-lime), 0.16) 76%, rgba(var(--mh-lime), 0.08) 88%, rgba(var(--mh-lime), 0.04) 100%),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.02) 0%, rgba(var(--mh-lime), 0.04) 30%, rgba(var(--mh-lime), 0.1) 48%, rgba(var(--mh-lime), 0.21) 60%, rgba(var(--mh-lime), 0.35) 80%, rgba(var(--mh-lime), 0.45) 94%, rgba(var(--mh-lime), 0.5) 100%),
+    radial-gradient(85% 70% at 0% 100%, rgba(var(--mh-lime), 0.2) 0%, rgba(var(--mh-lime), 0.07) 20%, rgba(var(--mh-lime), 0.022) 45%, rgba(var(--mh-lime), 0.005) 68%, rgba(var(--mh-lime), 0) 82%),
+    radial-gradient(115% 125% at 0% 0%, rgba(var(--mh-lime), 0.62) 0%, rgba(var(--mh-lime), 0.52) 7%, rgba(var(--mh-lime), 0.33) 20%, rgba(var(--mh-lime), 0.19) 35%, rgba(var(--mh-lime), 0.085) 50%, rgba(var(--mh-lime), 0.035) 65%, rgba(var(--mh-lime), 0.015) 80%, rgba(var(--mh-lime), 0.005) 100%),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.012), rgba(var(--mh-lime), 0.012));
+  background-size:
+    100% 2px,
+    2px 100%,
+    100% 2px,
+    1.5px 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    left top,
+    left top,
+    left bottom,
+    right top,
+    0 0,
+    0 0,
+    0 0;
+}
+
+/* G2 — far-right lower panel, out past the right edge; lit from its top-left corner. */
+.hero-bg__panel--r-low-side {
+  left: 87.98%;
+  top: 66.9%;
+  width: 13.5%;
+  height: 19.87%;
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.45) 0%, rgba(var(--mh-lime), 0.26) 13%, rgba(var(--mh-lime), 0.14) 30%, rgba(var(--mh-lime), 0.07) 48%, rgba(var(--mh-lime), 0.03) 66%, rgba(var(--mh-lime), 0.015) 85%, rgba(var(--mh-lime), 0.008) 100%),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.7) 0%, rgba(var(--mh-lime), 0.56) 10%, rgba(var(--mh-lime), 0.48) 18%, rgba(var(--mh-lime), 0.27) 38%, rgba(var(--mh-lime), 0.16) 55%, rgba(var(--mh-lime), 0.1) 70%, rgba(var(--mh-lime), 0.06) 85%, rgba(var(--mh-lime), 0.03) 100%),
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.06), rgba(var(--mh-lime), 0.03)),
+    radial-gradient(88% 108% at 0% 0%, rgba(var(--mh-lime), 0.56) 0%, rgba(var(--mh-lime), 0.5) 4%, rgba(var(--mh-lime), 0.42) 10%, rgba(var(--mh-lime), 0.34) 18%, rgba(var(--mh-lime), 0.25) 28%, rgba(var(--mh-lime), 0.19) 38%, rgba(var(--mh-lime), 0.115) 50%, rgba(var(--mh-lime), 0.07) 62%, rgba(var(--mh-lime), 0.035) 78%, rgba(var(--mh-lime), 0.015) 92%, rgba(var(--mh-lime), 0.008) 100%, rgba(var(--mh-lime), 0.004) 112%),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.01), rgba(var(--mh-lime), 0.012));
+  background-size:
+    100% 2px,
+    1.5px 100%,
+    100% 1px,
+    100% 100%,
+    100% 100%;
+  background-position:
+    left top,
+    left top,
+    left bottom,
+    0 0,
+    0 0;
+}
+
+/* G1 — lower-right panel below F, running out of the bottom edge. */
+.hero-bg__panel--r-low {
+  left: 78.59%;
+  top: 86.77%;
+  width: 9.45%;
+  height: 15%;
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.03) 0%, rgba(var(--mh-lime), 0.06) 50%, rgba(var(--mh-lime), 0.05) 100%),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.015), rgba(var(--mh-lime), 0.01)),
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.015), rgba(var(--mh-lime), 0.01)),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.03) 0%, rgba(var(--mh-lime), 0.022) 12%, rgba(var(--mh-lime), 0.01) 35%, rgba(var(--mh-lime), 0.003) 62%, rgba(var(--mh-lime), 0) 100%),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.004), rgba(var(--mh-lime), 0.004));
+  background-size:
+    100% 1.5px,
+    1px 100%,
+    1px 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    left top,
+    right top,
+    left top,
+    0 0,
+    0 0;
+}
+
+/* F — middle-right square, lit from its lower-right corner. */
+.hero-bg__panel--r-mid {
+  left: 78.59%;
+  top: 49.15%;
+  width: 9.45%;
+  height: 17.75%;
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.06) 0%, rgba(var(--mh-lime), 0.075) 60%, rgba(var(--mh-lime), 0.12) 100%),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.04) 0%, rgba(var(--mh-lime), 0.07) 35%, rgba(var(--mh-lime), 0.08) 65%, rgba(var(--mh-lime), 0.12) 90%, rgba(var(--mh-lime), 0.22) 100%),
+    radial-gradient(26% 100% at 0% 100%, rgba(var(--mh-lime), 0.2) 0%, rgba(var(--mh-lime), 0.1) 35%, rgba(var(--mh-lime), 0.035) 65%, rgba(var(--mh-lime), 0) 92%),
+    linear-gradient(180deg, rgba(var(--mh-lime), 0.03) 0%, rgba(var(--mh-lime), 0.05) 15%, rgba(var(--mh-lime), 0.09) 30%, rgba(var(--mh-lime), 0.18) 45%, rgba(var(--mh-lime), 0.3) 60%, rgba(var(--mh-lime), 0.5) 78%, rgba(var(--mh-lime), 0.78) 95%, rgba(var(--mh-lime), 0.9) 100%),
+    radial-gradient(165% 125% at 100% 100%, rgba(var(--mh-lime), 0.82) 0%, rgba(var(--mh-lime), 0.74) 5%, rgba(var(--mh-lime), 0.56) 12%, rgba(var(--mh-lime), 0.44) 22%, rgba(var(--mh-lime), 0.35) 35%, rgba(var(--mh-lime), 0.21) 48%, rgba(var(--mh-lime), 0.13) 60%, rgba(var(--mh-lime), 0.075) 72%, rgba(var(--mh-lime), 0.035) 85%, rgba(var(--mh-lime), 0.012) 100%),
+    linear-gradient(0deg, rgba(var(--mh-lime), 0.014), rgba(var(--mh-lime), 0.012));
+  background-size:
+    100% 1.5px,
+    1.5px 100%,
+    100% 100%,
+    2px 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    left top,
+    left top,
+    0 0,
+    right top,
+    0 0,
+    0 0;
+}
+
+/* ===========================
+   HALOS + BEAMS — corner-anchored light
+   =========================== */
+
+/* B halo: centred on B's upper-right corner, spills onto A, A2 and bg. */
+.hero-bg__panel--l-mid::before {
+  top: 0;
+  right: 0;
+  width: 200%;
+  height: 180%;
+  transform: translate(50%, -50%);
+  background: radial-gradient(closest-side, rgba(var(--mh-lime), 0.07) 0%, rgba(var(--mh-lime), 0.035) 12%, rgba(var(--mh-lime), 0.012) 30%, rgba(var(--mh-lime), 0.004) 55%, rgba(var(--mh-lime), 0) 78%);
+  animation: mh-breathe 11s ease-in-out infinite;
+}
+
+/* B beam: horizontal streak along y = top of B, from hero left edge to A2's right edge. */
+.hero-bg__panel--l-mid::after {
+  top: 0;
+  left: -46%;
+  width: 215%;
+  height: 2px;
+  transform: translateY(-50%);
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-hot), 0) 44%, rgba(var(--mh-hot), 0.8) 52%, rgba(var(--mh-hot), 0.95) 60%, rgba(var(--mh-hot), 0.98) 67%, rgba(var(--mh-hot), 0.9) 68.2%, rgba(var(--mh-hot), 0) 70.5%),
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.03) 0%, rgba(var(--mh-lime), 0.08) 15%, rgba(var(--mh-lime), 0.25) 30%, rgba(var(--mh-lime), 0.62) 41%, rgba(var(--mh-lime), 0.9) 50%, rgba(var(--mh-lime), 1) 62%, rgba(var(--mh-lime), 0.98) 68%, rgba(var(--mh-lime), 0.45) 69.5%, rgba(var(--mh-lime), 0.12) 72.5%, rgba(var(--mh-lime), 0.075) 77%, rgba(var(--mh-lime), 0.045) 85%, rgba(var(--mh-lime), 0.022) 92%, rgba(var(--mh-lime), 0.01) 100%);
+  background-size: 100% 1px, 100% 2px;
+  background-position: 0 50%, 0 50%;
+  background-repeat: no-repeat;
+}
+
+/* C halo: centred on C's lower-right corner. */
+.hero-bg__panel--l-low::before {
+  right: 0;
+  bottom: 0;
+  width: 260%;
+  height: 210%;
+  transform: translate(50%, 50%);
+  background: radial-gradient(closest-side, rgba(var(--mh-lime), 0.42) 0%, rgba(var(--mh-lime), 0.33) 5%, rgba(var(--mh-lime), 0.26) 10%, rgba(var(--mh-lime), 0.15) 21%, rgba(var(--mh-lime), 0.08) 38%, rgba(var(--mh-lime), 0.045) 55%, rgba(var(--mh-lime), 0.022) 70%, rgba(var(--mh-lime), 0.005) 100%);
+  animation: mh-breathe 13s ease-in-out -3s infinite;
+}
+
+/* C beam: horizontal streak along the bottom edge of C, from left edge past the corner. */
+.hero-bg__panel--l-low::after {
+  top: 100%;
+  left: -45%;
+  width: 250%;
+  height: 2px;
+  transform: translateY(-50%);
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-hot), 0) 40%, rgba(var(--mh-hot), 0.7) 47%, rgba(var(--mh-hot), 0.9) 55%, rgba(var(--mh-hot), 0.92) 58.3%, rgba(var(--mh-hot), 0) 60.8%),
+    linear-gradient(90deg, rgba(var(--mh-lime), 0.04) 0%, rgba(var(--mh-lime), 0.09) 11%, rgba(var(--mh-lime), 0.13) 17%, rgba(var(--mh-lime), 0.23) 22%, rgba(var(--mh-lime), 0.5) 30%, rgba(var(--mh-lime), 0.9) 40%, rgba(var(--mh-lime), 1) 43.3%, rgba(var(--mh-lime), 1) 56.3%, rgba(var(--mh-lime), 1) 58%, rgba(var(--mh-lime), 0.48) 60%, rgba(var(--mh-lime), 0.36) 61.7%, rgba(var(--mh-lime), 0.25) 65%, rgba(var(--mh-lime), 0.14) 71.4%, rgba(var(--mh-lime), 0.075) 78%, rgba(var(--mh-lime), 0.042) 84.4%, rgba(var(--mh-lime), 0.022) 91%, rgba(var(--mh-lime), 0.007) 100%);
+  background-size: 100% 1px, 100% 2px;
+  background-position: 0 50%, 0 50%;
+  background-repeat: no-repeat;
+}
+
+/* E halo: soft vertical haze hugging E's left edge, fed by both left corners. */
+.hero-bg__panel--r-frame::before {
+  top: -10%;
+  right: 100%;
+  width: 135%;
+  height: 130%;
+  background: radial-gradient(80% 62% at 100% 55%, rgba(var(--mh-lime), 0.15) 0%, rgba(var(--mh-lime), 0.11) 28%, rgba(var(--mh-lime), 0.06) 52%, rgba(var(--mh-lime), 0.025) 76%, rgba(var(--mh-lime), 0) 100%);
+  animation: mh-breathe 10s ease-in-out -6s infinite;
+}
+
+/* E under-glow: short bloom leaking below E's bottom-left corner. */
+.hero-bg__panel--r-frame::after {
+  top: 100%;
+  left: -6%;
+  width: 112%;
+  height: 45%;
+  background: radial-gradient(55% 100% at 8% 0%, rgba(var(--mh-lime), 0.14) 0%, rgba(var(--mh-lime), 0.07) 35%, rgba(var(--mh-lime), 0.02) 65%, rgba(var(--mh-lime), 0) 90%);
+  animation: mh-breathe 12s ease-in-out -2s infinite;
+}
+
+/* F halo: tight bloom around F's lower-right corner. */
+.hero-bg__panel--r-mid::before {
+  right: 0;
+  bottom: 0;
+  width: 220%;
+  height: 200%;
+  transform: translate(50%, 50%);
+  background: radial-gradient(closest-side, rgba(var(--mh-lime), 0.09) 0%, rgba(var(--mh-lime), 0.045) 10%, rgba(var(--mh-lime), 0.018) 26%, rgba(var(--mh-lime), 0.006) 48%, rgba(var(--mh-lime), 0) 72%);
+  animation: mh-breathe 12.5s ease-in-out -8s infinite;
+}
+
+/* F beam + haze: horizontal streak along F's bottom edge into G2, plus the
+   soft green bloom sitting just below the line, left of F. */
+.hero-bg__panel--r-mid::after {
+  top: 100%;
+  left: -170%;
+  width: 400%;
+  height: 66%;
+  background-image:
+    linear-gradient(90deg, rgba(var(--mh-hot), 0) 58%, rgba(var(--mh-hot), 0.75) 63%, rgba(var(--mh-hot), 0.85) 67%, rgba(var(--mh-hot), 0) 74%),
+    linear-gradient(90deg, rgba(var(--mh-lime), 0) 0%, rgba(var(--mh-lime), 0.02) 10%, rgba(var(--mh-lime), 0.04) 21%, rgba(var(--mh-lime), 0.08) 28%, rgba(var(--mh-lime), 0.19) 37%, rgba(var(--mh-lime), 0.32) 42.6%, rgba(var(--mh-lime), 0.52) 46%, rgba(var(--mh-lime), 0.62) 51%, rgba(var(--mh-lime), 0.78) 56%, rgba(var(--mh-lime), 0.92) 62.5%, rgba(var(--mh-lime), 0.97) 65.5%, rgba(var(--mh-lime), 1) 67.5%, rgba(var(--mh-lime), 0.8) 69%, rgba(var(--mh-lime), 0.7) 72%, rgba(var(--mh-lime), 0.32) 78%, rgba(var(--mh-lime), 0.14) 85%, rgba(var(--mh-lime), 0.08) 91%, rgba(var(--mh-lime), 0.05) 97%, rgba(var(--mh-lime), 0.045) 100%),
+    radial-gradient(38% 75% at 40% 17%, rgba(var(--mh-lime), 0.13) 0%, rgba(var(--mh-lime), 0.09) 25%, rgba(var(--mh-lime), 0.05) 48%, rgba(var(--mh-lime), 0.022) 72%, rgba(var(--mh-lime), 0) 90%);
+  background-size: 100% 1.5px, 100% 2px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0;
+  background-repeat: no-repeat;
+}
+
+/* ===========================
+   MOTION — slow opacity breathing only
+   =========================== */
+@keyframes mh-breathe {
+  0%,
+  100% {
+    opacity: 0.84;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ===========================
+   COMPACT — tablet portrait / mobile
+   Fewer panels, same corners, centre kept clear.
+   =========================== */
+@media (max-width: 880px) {
+  .hero-bg__panel--l-upper-side,
+  .hero-bg__panel--l-strip,
+  .hero-bg__panel--l-mid-side,
+  .hero-bg__panel--l-far,
+  .hero-bg__panel--l-base,
+  .hero-bg__panel--r-frame-side,
+  .hero-bg__panel--r-slab {
+    display: none;
+  }
+
+  .hero-bg__panel--l-upper {
+    left: -2%;
+    top: 0;
+    width: 30vw;
+    height: 18vw;
+  }
+
+  .hero-bg__panel--l-mid {
+    left: -2%;
+    top: 16%;
+    width: 30vw;
+    height: 21vw;
+  }
+
+  .hero-bg__panel--l-low {
+    left: -2%;
+    top: 74%;
+    width: 30vw;
+    height: 21vw;
+  }
+
+  .hero-bg__panel--r-top {
+    left: auto;
+    right: -2vw;
+    top: 0;
+    width: 46vw;
+    height: 10vw;
+  }
+
+  .hero-bg__panel--r-frame {
+    left: auto;
+    right: -2vw;
+    top: 10vw;
+    width: 40vw;
+    height: 20vw;
+  }
+
+  .hero-bg__panel--r-mid {
+    left: 48vw;
+    top: 57%;
+    width: 30vw;
+    height: 18vw;
+  }
+
+  .hero-bg__panel--r-low-side {
+    left: 78vw;
+    top: calc(57% + 18vw);
+    width: 28vw;
+    height: 16vw;
+  }
+
+  .hero-bg__panel--r-low {
+    left: 48vw;
+    top: calc(57% + 18vw + 16vw);
+    width: 30vw;
+    height: 16vw;
+  }
+
+  /* Shorter light beams so none crosses the reading area. */
+  .hero-bg__panel--l-mid::after {
+    left: -30%;
+    width: 160%;
+    background-image:
+      linear-gradient(90deg, rgba(var(--mh-hot), 0) 40%, rgba(var(--mh-hot), 0.8) 62%, rgba(var(--mh-hot), 0.9) 80%, rgba(var(--mh-hot), 0) 92%),
+      linear-gradient(90deg, rgba(var(--mh-lime), 0.06) 0%, rgba(var(--mh-lime), 0.16) 18%, rgba(var(--mh-lime), 0.36) 38%, rgba(var(--mh-lime), 0.62) 56%, rgba(var(--mh-lime), 0.88) 70%, rgba(var(--mh-lime), 0.98) 80%, rgba(var(--mh-lime), 0.7) 85%, rgba(var(--mh-lime), 0.26) 91%, rgba(var(--mh-lime), 0.06) 100%);
+  }
+
+  .hero-bg__panel--l-low::after {
+    left: -18%;
+    width: 122%;
+    background-image:
+      linear-gradient(90deg, rgba(var(--mh-hot), 0) 72%, rgba(var(--mh-hot), 0.75) 86%, rgba(var(--mh-hot), 0.9) 95%, rgba(var(--mh-hot), 0) 100%),
+      linear-gradient(90deg, rgba(var(--mh-lime), 0.05) 0%, rgba(var(--mh-lime), 0.14) 22%, rgba(var(--mh-lime), 0.32) 45%, rgba(var(--mh-lime), 0.6) 66%, rgba(var(--mh-lime), 0.88) 82%, rgba(var(--mh-lime), 1) 92%, rgba(var(--mh-lime), 1) 100%);
+  }
+
+  .hero-bg__panel--r-mid::after {
+    left: -34%;
+    width: 134%;
+    background-image:
+      linear-gradient(90deg, rgba(var(--mh-hot), 0) 78%, rgba(var(--mh-hot), 0.75) 90%, rgba(var(--mh-hot), 0.9) 98%, rgba(var(--mh-hot), 0) 100%),
+      linear-gradient(90deg, rgba(var(--mh-lime), 0) 0%, rgba(var(--mh-lime), 0.04) 30%, rgba(var(--mh-lime), 0.12) 55%, rgba(var(--mh-lime), 0.26) 72%, rgba(var(--mh-lime), 0.48) 84%, rgba(var(--mh-lime), 0.76) 93%, rgba(var(--mh-lime), 0.96) 100%),
+      radial-gradient(46% 75% at 22% 17%, rgba(var(--mh-lime), 0.13) 0%, rgba(var(--mh-lime), 0.09) 25%, rgba(var(--mh-lime), 0.05) 48%, rgba(var(--mh-lime), 0.022) 72%, rgba(var(--mh-lime), 0) 90%);
+  }
+}
+
+/* ===========================
+   REDUCED MOTION
+   =========================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg__panel--l-mid::before,
+  .hero-bg__panel--l-low::before,
+  .hero-bg__panel--r-frame::before,
+  .hero-bg__panel--r-frame::after,
+  .hero-bg__panel--r-mid::before {
+    animation: none;
+  }
+}
+
+

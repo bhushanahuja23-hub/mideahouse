@@ -1,0 +1,507 @@
+/*
+  MIDEA HOUSE — Hero Content
+  --------------------------
+  Eyebrow, headline, description, CTA pair, statistics and scroll cue,
+  layered over the approved hero background.
+
+  - Typography: self-hosted Inter (variable) with a system fallback.
+  - Lime is reserved for the headline accent, primary CTA and scroll arrow.
+  - Load animations are CSS-only; the count-up is a small standalone script.
+  - The background files are untouched; this file only styles the content.
+*/
+
+:root {
+  --mh-hero-lime: #d7ff35;
+  --mh-hero-fg: #ffffff;
+  --mh-hero-ink: #080808;
+  --mh-hero-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+/* ===========================
+   COMPOSITION SHELL
+   =========================== */
+.hero__content-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(var(--mh-header-h) + clamp(10px, 2.4vh, 30px))
+    clamp(20px, 5vw, 64px)
+    clamp(82px, 12vh, 112px);
+  text-align: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 980px;
+}
+
+.hero-content > * {
+  pointer-events: auto;
+}
+
+/* ===========================
+   EYEBROW
+   =========================== */
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.6vw, 20px);
+  margin: 0 0 clamp(16px, 2.8vh, 28px);
+  color: rgba(245, 245, 242, 0.58);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: "";
+  width: clamp(20px, 3vw, 44px);
+  height: 1px;
+  background: rgba(245, 245, 242, 0.26);
+}
+
+.hero-eyebrow__text {
+  padding-left: 0.34em;
+}
+
+/* ===========================
+   HEADLINE
+   =========================== */
+.hero-title {
+  margin: 0;
+  max-width: 850px;
+  color: var(--mh-hero-fg);
+  font-size: clamp(2.75rem, 6vw, 5.25rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.hero-title__line {
+  display: block;
+}
+
+.hero-title__accent {
+  color: var(--mh-hero-lime);
+}
+
+/* ===========================
+   DESCRIPTION
+   =========================== */
+.hero-lede {
+  margin: clamp(16px, 2.6vh, 24px) 0 0;
+  max-width: 650px;
+  color: rgba(245, 245, 242, 0.62);
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.002em;
+  text-wrap: balance;
+}
+
+/* ===========================
+   CTA PAIR
+   =========================== */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 30px);
+  margin-top: clamp(24px, 3.6vh, 36px);
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: clamp(48px, 5.4vh, 54px);
+  padding: 0 clamp(22px, 2.1vw, 30px);
+  border-radius: 999px;
+  font-size: clamp(14px, 1.02vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.22s var(--mh-hero-ease),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.hero-btn:active {
+  transform: scale(0.985);
+}
+
+.hero-btn:focus-visible {
+  outline: 2px solid rgba(215, 255, 53, 0.7);
+  outline-offset: 3px;
+}
+
+.hero-btn--primary {
+  background: var(--mh-hero-lime);
+  color: var(--mh-hero-ink);
+}
+
+.hero-btn--primary:hover {
+  background: #e3ff62;
+  transform: translateY(-2px);
+}
+
+.hero-btn--ghost {
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  /* Barely-there dark veil keeps the white label legible when a lime
+     background panel passes behind the button, without reading as a fill. */
+  background: rgba(3, 3, 3, 0.72);
+  color: #f5f5f2;
+}
+
+.hero-btn--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(3, 3, 3, 0.5);
+  transform: translateY(-2px);
+}
+
+.hero-btn__arrow {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  transition: transform 0.22s var(--mh-hero-ease);
+}
+
+.hero-btn--primary:hover .hero-btn__arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ===========================
+   STATISTICS
+   =========================== */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(760px, 100%);
+  margin: clamp(26px, 4.2vh, 44px) 0 0;
+}
+
+.hero-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 0.9vh, 9px);
+  padding: 0 clamp(8px, 1.8vw, 24px);
+}
+
+.hero-stat + .hero-stat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: clamp(46px, 6.4vh, 62px);
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-50%);
+}
+
+.hero-stat__icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: rgba(245, 245, 242, 0.74);
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.55));
+}
+
+.hero-stat__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-stat__value {
+  color: var(--mh-hero-fg);
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 14px rgba(3, 3, 3, 0.55);
+}
+
+.hero-stat__label {
+  color: rgba(245, 245, 242, 0.68);
+  font-size: clamp(9px, 0.76vw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(3, 3, 3, 0.85);
+}
+
+/* ===========================
+   SCROLL CUE
+   =========================== */
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(14px, 2.4vh, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: rgba(245, 245, 242, 0.46);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateX(-50%);
+  transition: color 0.22s ease;
+  pointer-events: auto;
+}
+
+.hero-scroll:hover,
+.hero-scroll:focus-visible {
+  color: rgba(245, 245, 242, 0.82);
+}
+
+.hero-scroll:focus-visible {
+  outline: 2px solid rgba(215, 255, 53, 0.6);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+.hero-scroll__label {
+  padding-left: 0.4em;
+}
+
+.hero-scroll__arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--mh-hero-lime);
+}
+
+/* ===========================
+   LOAD + CUE ANIMATIONS
+   =========================== */
+@keyframes hero-in-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-scroll-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes hero-cue {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 5px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-eyebrow {
+    animation: hero-in-fade 0.8s ease 0.08s both;
+  }
+
+  .hero-title {
+    animation: hero-in-up 1s var(--mh-hero-ease) 0.18s both;
+  }
+
+  .hero-lede {
+    animation: hero-in-fade 0.9s ease 0.42s both;
+  }
+
+  .hero-actions {
+    animation: hero-in-up 0.9s var(--mh-hero-ease) 0.55s both;
+  }
+
+  .hero-stats {
+    animation: hero-in-fade 0.9s ease 0.68s both;
+  }
+
+  .hero-scroll {
+    animation:
+      hero-scroll-in 0.8s ease 0.95s both,
+      hero-cue 2.4s ease-in-out 1.75s infinite;
+  }
+}
+
+/* ===========================
+   TABLET
+   =========================== */
+@media (max-width: 920px) {
+  .hero__content-slot {
+    padding:
+      calc(var(--mh-header-h) + clamp(18px, 3.4vh, 40px))
+      clamp(20px, 5vw, 48px)
+      clamp(84px, 12vh, 104px);
+  }
+
+  .hero-title {
+    font-size: clamp(2.125rem, 9.2vw, 3.6rem);
+  }
+
+  .hero-eyebrow {
+    gap: 12px;
+    font-size: clamp(10px, 1.9vw, 13px);
+    letter-spacing: 0.3em;
+  }
+
+  .hero-eyebrow__text {
+    padding-left: 0.3em;
+  }
+
+  .hero-lede {
+    max-width: 560px;
+  }
+
+  .hero-stats {
+    width: min(640px, 100%);
+  }
+}
+
+/* ===========================
+   MOBILE
+   =========================== */
+@media (max-width: 600px) {
+  .hero__content-slot {
+    padding:
+      calc(var(--mh-header-h) + clamp(16px, 3vh, 28px))
+      20px
+      clamp(78px, 11vh, 92px);
+  }
+
+  .hero-eyebrow {
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+  }
+
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    width: 18px;
+  }
+
+  .hero-eyebrow__text {
+    padding-left: 0.28em;
+  }
+
+  .hero-title {
+    font-size: clamp(2.125rem, 10.4vw, 2.75rem);
+  }
+
+  .hero-lede {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 22px;
+  }
+
+  .hero-btn {
+    width: 100%;
+    height: 50px;
+    font-size: 14px;
+  }
+
+  .hero-stats {
+    margin-top: 26px;
+  }
+
+  .hero-stat {
+    gap: 5px;
+    padding: 0 6px;
+  }
+
+  .hero-stat + .hero-stat::before {
+    height: 44px;
+  }
+
+  .hero-stat__icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  .hero-stat__value {
+    font-size: 24px;
+  }
+
+  .hero-stat__label {
+    max-width: 84px;
+    min-height: 2.9em;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    line-height: 1.45;
+    white-space: normal;
+  }
+
+  .hero-scroll {
+    bottom: 14px;
+    font-size: 9px;
+    letter-spacing: 0.38em;
+  }
+}
+
+/* ===========================
+   ACCESSIBILITY
+   =========================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-btn,
+  .hero-btn__arrow,
+  .hero-scroll {
+    transition: none;
+  }
+}
